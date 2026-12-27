@@ -1,0 +1,2 @@
+AlertsState
+  (full: AppNotification[], error: string, loading: boolean)

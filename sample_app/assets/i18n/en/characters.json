@@ -1,0 +1,12 @@
+{
+  "list": {
+    "title": "API and cache",
+    "search": "Search by name"
+  },
+  "detail": {
+    "title": "Character #{id}",
+    "origin": "Origin",
+    "location": "Last location",
+    "episodes": "Episodes"
+  }
+}

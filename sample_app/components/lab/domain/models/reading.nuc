@@ -1,0 +1,5 @@
+// What one sensor answered and how long it took.
+Reading
+  sensor: string
+  value: int
+  millis: int

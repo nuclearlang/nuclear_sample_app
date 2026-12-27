@@ -1,0 +1,8 @@
+// A note of the shift. @primary gives it a table on the device, encrypted.
+ShiftNote
+  @primary(generated = true)
+  id?: int
+  text: string
+  level: string
+  @created
+  createdAt?: DateTime

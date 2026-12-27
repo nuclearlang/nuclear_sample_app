@@ -1,0 +1,20 @@
+{
+  "app": {
+    "title": "Nuclear Sample"
+  },
+  "retry": "Try again",
+  "back": "Back",
+  "offline": "No internet connection",
+  "notFound": "This page does not exist",
+  "tabs": {
+    "home": "Home",
+    "gallery": "Widgets",
+    "lab": "Async",
+    "alerts": "Alerts",
+    "control": "Control"
+  },
+  "denied": {
+    "title": "Access denied",
+    "body": "Your session has no clearance. Sign in again and ask for it."
+  }
+}

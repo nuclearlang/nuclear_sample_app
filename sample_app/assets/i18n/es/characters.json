@@ -1,0 +1,12 @@
+{
+  "list": {
+    "title": "API y caché",
+    "search": "Buscar por nombre"
+  },
+  "detail": {
+    "title": "Personaje #{id}",
+    "origin": "Origen",
+    "location": "Última ubicación",
+    "episodes": "Episodios"
+  }
+}

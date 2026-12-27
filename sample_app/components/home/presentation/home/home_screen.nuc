@@ -1,0 +1,65 @@
+@screen(route = "/", shell = { widget: MainShell, tab: 0 })
+stateless HomeScreen
+  build(context: BuildContext) Widget
+    Scaffold(
+      body = SafeArea(
+        child = ListView(
+          padding = EdgeInsets.all(16),
+          children = [
+            hero(context),
+            SizedBox(height = 16),
+            EventBuilder<ActivityHappened>(builder = (context, e) => lastEvent(e)),
+            SizedBox(height = 20),
+            Text("home.home.explore".tr(), style = TextStyle(fontSize = 18, fontWeight = FontWeight.w700)),
+            SizedBox(height = 12),
+            FeatureCard(icon = Icons.widgets, color = Chernobyl.primary, name = "gallery", onTap = () => context.goTo(GalleryScreen())),
+            FeatureCard(icon = Icons.science, color = Chernobyl.cyan, name = "lab", onTap = () => context.goTo(LabScreen())),
+            FeatureCard(icon = Icons.notifications_active, color = Chernobyl.warning, name = "alerts", onTap = () => context.goTo(AlertsScreen())),
+            FeatureCard(icon = Icons.cloud_download, color = Chernobyl.mint, name = "characters", onTap = () => context.pushTo(CharactersScreen())),
+            FeatureCard(icon = Icons.menu_book, color = Chernobyl.orange, name = "logbook", onTap = () => context.pushTo(LogbookScreen())),
+            FeatureCard(icon = Icons.shield, color = Chernobyl.error, name = "control", onTap = () => context.goTo(ControlScreen())),
+            FeatureCard(icon = Icons.account_tree, color = Chernobyl.accent, name = "architecture", onTap = () => context.pushTo(ArchitectureScreen())),
+          ],
+        ),
+      ),
+    )
+
+  hero(context: BuildContext) Widget
+    Container(
+      padding = EdgeInsets.all(20),
+      decoration = BoxDecoration(
+        borderRadius = BorderRadius.circular(24),
+        border = Border.all(color = Chernobyl.selection),
+        gradient = LinearGradient(colors = [Chernobyl.selection, Chernobyl.surfaceLow, Chernobyl.bgDeep], begin = Alignment.topLeft, end = Alignment.bottomRight),
+      ),
+      child = Row(
+        children = [
+          Expanded(
+            child = Column(
+              crossAxisAlignment = CrossAxisAlignment.start,
+              children = [
+                Text("NuclearLang", style = TextStyle(fontSize = 28, fontWeight = FontWeight.w800)),
+                SizedBox(height = 6),
+                Text("home.home.tagline".tr(), style = TextStyle(color = Chernobyl.fg)),
+                SizedBox(height = 12),
+                Text(".nuc → synapsis → flutter", style = monoStyle(Chernobyl.primary, 12)),
+              ],
+            ),
+          ),
+          SizedBox(width = 12),
+          ReactorCore(size = 104),
+        ],
+      ),
+    )
+
+  lastEvent(e: ActivityHappened?) Widget
+    GlowCard(
+      color = Chernobyl.cyan,
+      child = Row(
+        children = [
+          Icon(Icons.bolt, color = Chernobyl.cyan),
+          SizedBox(width = 12),
+          Expanded(child = Text(e == null ? "home.home.noEvent".tr() : "home.home.lastEvent".tr({ "event": e.key.tr() }))),
+        ],
+      ),
+    )

@@ -1,0 +1,8 @@
+usecase RunExperimentUseCase
+  // the failure is a value: nothing is thrown
+  exec(power: int) Result<LabError, int>
+    ~delay(900)
+    if power > 100
+      return Err(LabError(message = "lab.lab.overload"))
+    Events.publish(ActivityHappened(key = "lab.events.experiment"))
+    Ok(power * 32)

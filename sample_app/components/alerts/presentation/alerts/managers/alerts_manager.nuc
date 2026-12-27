@@ -1,0 +1,28 @@
+@stateModel(AlertsState)
+statemanager AlertsManager
+  (alerts: AlertsComponent)
+    load()
+
+  @state(AlertsState.loading)
+  loading()
+
+  @before(loading)
+  @state(AlertsState.full)
+  load() Result<string, AppNotification[]>
+    ~alerts.pending()
+
+  @state(AlertsState.full)
+  show(title: string, body: string) Result<string, AppNotification[]>
+    ~alerts.show(title, body)
+
+  @state(AlertsState.full)
+  schedule(title: string, body: string, wait: Duration, repeat: Repeat) Result<string, AppNotification[]>
+    ~alerts.schedule(title, body, wait, repeat)
+
+  @state(AlertsState.full)
+  cancel(id: int) Result<string, AppNotification[]>
+    ~alerts.cancel(id)
+
+  @state(AlertsState.full)
+  cancelAll() Result<string, AppNotification[]>
+    ~alerts.cancelAll()

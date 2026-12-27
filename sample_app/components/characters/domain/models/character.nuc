@@ -1,0 +1,16 @@
+// Character, as the API answers it.
+Character
+  // @primary gives it a table on the device
+  @primary
+  id: int
+  created: string
+  episode: string[]
+  gender: string
+  image: string
+  location: CharacterLocation
+  name: string
+  origin: CharacterOrigin
+  species: string
+  status: string
+  type: string
+  url: string

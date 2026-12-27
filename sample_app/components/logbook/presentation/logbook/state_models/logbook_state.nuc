@@ -1,0 +1,2 @@
+LogbookState
+  (full: ShiftNote[], error: LogbookError, loading: boolean)

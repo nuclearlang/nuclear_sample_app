@@ -1,0 +1,9 @@
+// What the sign-in asks. The code is only a sample of @pattern: it is not kept.
+SignInForm
+  @required
+  @minLength(3)
+  name: string
+  @required
+  @pattern(r"^\d{4}$", message = "session.login.badCode")
+  code: string
+  clearance: boolean

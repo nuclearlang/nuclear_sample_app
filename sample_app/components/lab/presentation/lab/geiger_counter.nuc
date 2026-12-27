@@ -1,0 +1,41 @@
+// A generator (yield) feeds a StreamBuilder while the counter is on.
+geiger() int
+  tick = 0
+  while true
+    ~delay(400)
+    tick += 1
+    yield 20 + (tick * 37) % 80
+
+stateful GeigerCounter
+  readings: Stream<int>? = null
+
+  toggle() void
+    setState()
+      readings = readings == null ? geiger() : null
+
+  build(context: BuildContext) Widget
+    Row(
+      children = [
+        Expanded(
+          child = StreamBuilder<int>(
+            stream = readings,
+            builder = (context, snapshot)
+              value = readings == null ? 0 : snapshot.data ?? 0
+              Column(
+                crossAxisAlignment = CrossAxisAlignment.start,
+                children = [
+                  Text("${value} cpm", style = monoStyle(Chernobyl.primary, 30)),
+                  SizedBox(height = 8),
+                  LinearProgressIndicator(value = value / 100, borderRadius = BorderRadius.circular(8), minHeight = 8),
+                ],
+              )
+          ),
+        ),
+        SizedBox(width = 16),
+        IconButton.filled(
+          onPressed = toggle,
+          tooltip = readings == null ? "lab.stream.start".tr() : "lab.stream.stop".tr(),
+          icon = Icon(readings == null ? Icons.play_arrow : Icons.stop),
+        ),
+      ],
+    )

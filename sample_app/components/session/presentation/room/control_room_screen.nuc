@@ -1,0 +1,27 @@
+// Without a session the router goes to the sign-in; without clearance, to DeniedScreen.
+@screen(
+  route = "/control-room",
+  loggedIn = { forward: LoginScreen },
+  acl = { roles: ["operator"], guards: [ClearanceGuard], forward: DeniedScreen },
+  transition = ScreenTransition.fade,
+)
+stateless ControlRoomScreen
+  build(context: BuildContext) Widget
+    Scaffold(
+      appBar = AppBar(title = Text("session.room.title".tr())),
+      body = Center(
+        child = Padding(
+          padding = EdgeInsets.all(32),
+          child = Column(
+            mainAxisSize = MainAxisSize.min,
+            children = [
+              ReactorCore(size = 200),
+              SizedBox(height = 24),
+              Text("session.room.status".tr(), style = monoStyle(Chernobyl.primary, 18)),
+              SizedBox(height = 10),
+              Text("session.room.body".tr(), textAlign = TextAlign.center),
+            ],
+          ),
+        ),
+      ),
+    )

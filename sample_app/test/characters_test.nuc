@@ -1,0 +1,46 @@
+// The characters: the repository is a mock; everything else is the real code.
+rick() Character
+  Character(
+    id = 1,
+    created = "",
+    episode = ["1", "2"],
+    gender = "Male",
+    image = "",
+    location = CharacterLocation(name = "Citadel", url = ""),
+    name = "Rick",
+    origin = CharacterOrigin(name = "Earth", url = ""),
+    species = "Human",
+    status = "Alive",
+    type = "",
+    url = "",
+  )
+
+down() CharacterError = CharacterError(message = "down")
+
+@mock([CharacterRepository])
+CharactersTest
+  setUp()
+    when(() => CharacterRepository.page(1)).thenReturnAsync(Ok(CharacterPage(info = CharacterPageInfo(count = 1, pages = 1), results = [rick()])))
+    when(() => CharacterRepository.keep([rick()])).thenReturnAsync([rick()])
+
+  @test("the list answers the characters of the API and keeps them")
+  lists()
+    expect(~ListCharacters.exec(1), isOkWith([rick()]))
+    verify(() => CharacterRepository.keep([rick()]))
+
+  @test("when the API fails, the list answers the ones kept")
+  offlineCopy()
+    when(() => CharacterRepository.page(1)).thenReturnAsync(Err(down()))
+    when(() => CharacterRepository.kept()).thenReturnAsync([rick()])
+    expect(~ListCharacters.exec(1), isOkWith([rick()]))
+
+  @test("when the API fails and nothing is kept, the list is its error")
+  noCopy()
+    when(() => CharacterRepository.page(1)).thenReturnAsync(Err(down()))
+    when(() => CharacterRepository.kept()).thenReturnAsync([])
+    expect(~ListCharacters.exec(1), isErrWith(down()))
+
+  @widget("the grid shows the character")
+  shows(tester: WidgetTester)
+    ~tester.pumpScreen(CharactersScreen())
+    expect(find.text("Rick"), findsOneWidget)

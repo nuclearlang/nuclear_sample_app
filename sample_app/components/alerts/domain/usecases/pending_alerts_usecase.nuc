@@ -1,0 +1,5 @@
+usecase PendingAlertsUseCase
+  (notifications: NotificationManager)
+
+  exec() Result<string, AppNotification[]>
+    Ok(~notifications.scheduled())

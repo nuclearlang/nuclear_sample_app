@@ -1,0 +1,18 @@
+// The characters of the API (character): each method is an http call.
+@repository(path = "character", connection = "characters")
+repository CharacterRepository
+  @get
+  page(page: int) Result<CharacterError, CharacterPage>
+
+  @get(path = ":id")
+  one(id: int) Result<CharacterError, Character>
+
+  @get
+  search(name: string) Result<CharacterError, CharacterPage>
+
+  // the copy on the device, for when the API does not answer
+  keep(rows: Character[]) Character[]
+    ~local<Character>().saveAll(rows)
+
+  kept() Character[]
+    ~local<Character>().orderBy("id").limit(20).getMany()

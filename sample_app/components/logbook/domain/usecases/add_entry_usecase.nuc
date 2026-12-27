@@ -1,0 +1,10 @@
+usecase AddEntryUseCase
+  (repository: LogbookRepository)
+
+  exec(text: string, level: string) Result<LogbookError, ShiftNote[]>
+    clean = text.trim()
+    if clean.isEmpty
+      return Err(LogbookError(message = "logbook.logbook.blank"))
+    ~repository.add(ShiftNote(text = clean, level = level))
+    Events.publish(ActivityHappened(key = "logbook.events.added"))
+    Ok(~repository.all())

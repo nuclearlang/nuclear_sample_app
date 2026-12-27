@@ -1,0 +1,6 @@
+// Only a session that asked for clearance when it signed in.
+guard ClearanceGuard
+  (session: SessionManager)
+
+  canActivate() boolean
+    session.value<boolean>("clearance") == true

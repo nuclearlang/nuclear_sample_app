@@ -1,0 +1,62 @@
+{
+  "home": {
+    "tagline": "One language. The whole app.",
+    "explore": "Explore the reactor",
+    "noEvent": "Use any feature: its event shows up here",
+    "lastEvent": "Last event: {event}"
+  },
+  "features": {
+    "gallery": {
+      "title": "Widgets",
+      "body": "Buttons, inputs, popups and motion"
+    },
+    "lab": {
+      "title": "Async lab",
+      "body": "Result, parallel work and streams"
+    },
+    "alerts": {
+      "title": "Local notifications",
+      "body": "Now, later and every day"
+    },
+    "characters": {
+      "title": "API and cache",
+      "body": "An HTTP repository that works offline"
+    },
+    "logbook": {
+      "title": "Logbook",
+      "body": "A form and the encrypted local database"
+    },
+    "control": {
+      "title": "Session and access",
+      "body": "Roles, a guard and the language"
+    },
+    "architecture": {
+      "title": "Architecture",
+      "body": "From the screen to the repository"
+    }
+  },
+  "architecture": {
+    "title": "Architecture",
+    "intro": "What happens when the logbook saves an entry. The compiler refuses a call that skips a layer.",
+    "screen": {
+      "title": "Screen",
+      "body": "Paints the state and calls its manager"
+    },
+    "manager": {
+      "title": "State manager",
+      "body": "Each method emits one state"
+    },
+    "component": {
+      "title": "App component",
+      "body": "The only door into the component"
+    },
+    "usecase": {
+      "title": "Use case",
+      "body": "One business rule, one Result"
+    },
+    "repository": {
+      "title": "Repository",
+      "body": "HTTP or the local database"
+    }
+  }
+}

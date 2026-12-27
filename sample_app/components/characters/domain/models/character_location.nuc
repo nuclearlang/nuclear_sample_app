@@ -1,0 +1,4 @@
+// CharacterLocation, as the API answers it.
+CharacterLocation
+  name: string
+  url: string

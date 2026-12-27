@@ -1,0 +1,9 @@
+usecase ScanSensorsUseCase
+  (sensors: SensorService)
+
+  // awaitAll starts the three and waits for the slowest
+  exec() Result<LabError, Scan>
+    start = DateTime.now()
+    readings = ~awaitAll([sensors.read("core", 312, 1200), sensors.read("coolant", 87, 800), sensors.read("turbine", 41, 500)])
+    Events.publish(ActivityHappened(key = "lab.events.scan"))
+    Ok(Scan(readings = readings, total = DateTime.now().difference(start).inMillis))

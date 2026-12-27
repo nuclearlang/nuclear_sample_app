@@ -1,0 +1,2 @@
+# the values of one machine and its secrets' fallback (spec 021): never in the repository
+.env*.local

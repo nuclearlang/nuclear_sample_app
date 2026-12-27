@@ -1,0 +1,17 @@
+// The page for an address no screen has.
+@screen(notFound = true)
+stateless NotFoundScreen
+  build(context: BuildContext) Widget
+    Scaffold(
+      body = Center(
+        child = Column(
+          mainAxisSize = MainAxisSize.min,
+          children = [
+            Text("404", style = monoStyle(Chernobyl.primary, 64)),
+            Text("shared.notFound".tr()),
+            SizedBox(height = 16),
+            FilledButton(onPressed = () => context.goTo(HomeScreen()), child = Text("shared.back".tr())),
+          ],
+        ),
+      ),
+    )

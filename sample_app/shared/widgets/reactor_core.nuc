@@ -1,0 +1,47 @@
+// The trefoil of NuclearLang, turning and glowing. It rests after two minutes, to save battery, and stays still when
+// the user asked the system for less motion.
+stateful ReactorCore(size: double = 120) with SingleTickerProviderStateMixin
+  controller: AnimationController
+
+  initState() void
+    controller = AnimationController(vsync = this, duration = Duration(seconds = 12))
+
+  didChangeDependencies() void
+    if MediaQuery.disableAnimationsOf(context)
+      controller.stop()
+    else
+      controller.repeat(count = 10)
+
+  dispose() void
+    controller.dispose()
+
+  build(context: BuildContext) Widget
+    ExcludeSemantics(
+      child = AnimatedBuilder(
+        animation = controller,
+        builder = (context, child) => CustomPaint(painter = Trefoil(turn = controller.value), size = Size.square(size)),
+      ),
+    )
+
+Trefoil(turn: double): CustomPainter
+  paint(canvas: Canvas, size: Size) void
+    unit = size.shortestSide / 10
+    center = size.center(Offset.zero)
+    pulse = (Math.sin(turn * Math.pi * 8) + 1) / 2
+    halo = Paint()
+      ..color = Chernobyl.primary.withValues(alpha = 0.12 + pulse * 0.22)
+      ..maskFilter = MaskFilter.blur(BlurStyle.normal, unit * 1.4)
+    canvas.drawCircle(center, unit * 4.2, halo)
+    blade = Paint()
+      ..color = Chernobyl.primary
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = unit * 2.8
+    area = Rect.fromCircle(center = center, radius = unit * 2.8)
+    for i in 0..3
+      canvas.drawArc(area, (turn + i / 3) * Math.pi * 2, Math.pi / 3, false, blade)
+    heart = Paint()
+      ..color = Chernobyl.primary
+    canvas.drawCircle(center, unit * 0.8, heart)
+
+  shouldRepaint(oldDelegate: Trefoil) boolean
+    oldDelegate.turn != turn

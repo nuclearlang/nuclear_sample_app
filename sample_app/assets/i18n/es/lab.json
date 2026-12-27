@@ -1,0 +1,32 @@
+{
+  "lab": {
+    "title": "Laboratorio async",
+    "overload": "Sobrecarga: la potencia superó el 100 %"
+  },
+  "events": {
+    "scan": "sensores leídos",
+    "experiment": "experimento terminado"
+  },
+  "result": {
+    "title": "Éxito o fallo",
+    "body": "El caso de uso responde un Result: el fallo es un valor, no una excepción.",
+    "safe": "Potencia 80 %",
+    "unsafe": "Potencia 120 %"
+  },
+  "parallel": {
+    "title": "En paralelo",
+    "body": "Tres sensores simulados tardan 2,5 s uno por uno; juntos, lo que tarde el más lento.",
+    "run": "Leer sensores"
+  },
+  "output": {
+    "title": "Estado",
+    "empty": "Ejecuta algo arriba",
+    "done": "Salida: {power} MW",
+    "total": "Total: {ms} ms"
+  },
+  "stream": {
+    "title": "Stream Geiger",
+    "start": "Iniciar",
+    "stop": "Detener"
+  }
+}

@@ -1,0 +1,11 @@
+@stateModel(CharacterState)
+statemanager CharacterManager
+  (characters: CharactersComponent)
+
+  @state(CharacterState.loading)
+  loading()
+
+  @before(loading)
+  @state(CharacterState.full)
+  load(id: int) Result<CharacterError, Character>
+    ~characters.getCharacter(id)

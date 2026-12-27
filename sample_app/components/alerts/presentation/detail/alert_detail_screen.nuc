@@ -1,0 +1,22 @@
+// What a tap on a notification opens: its route is /alert/:id: outside the tab, so it opens over any screen.
+@screen(route = "/alert/:id", transition = ScreenTransition.up)
+stateless AlertDetailScreen(id: int)
+  build(context: BuildContext) Widget
+    Scaffold(
+      appBar = AppBar(title = Text("alerts.detail.title".tr({ "id": id }))),
+      body = Center(
+        child = Padding(
+          padding = EdgeInsets.all(32),
+          child = Column(
+            mainAxisSize = MainAxisSize.min,
+            children = [
+              ReactorCore(size = 160),
+              SizedBox(height = 24),
+              Text("alerts.detail.body".tr(), textAlign = TextAlign.center),
+              SizedBox(height = 12),
+              Text("route = /alert/${id}", style = monoStyle(Chernobyl.primary)),
+            ],
+          ),
+        ),
+      ),
+    )

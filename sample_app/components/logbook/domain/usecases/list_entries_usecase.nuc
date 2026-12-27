@@ -1,0 +1,5 @@
+usecase ListEntriesUseCase
+  (repository: LogbookRepository)
+
+  exec() Result<LogbookError, ShiftNote[]>
+    Ok(~repository.all())

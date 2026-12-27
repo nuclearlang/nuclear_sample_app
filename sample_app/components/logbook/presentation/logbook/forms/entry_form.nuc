@@ -1,0 +1,8 @@
+// What a new entry asks.
+EntryForm
+  @required
+  @minLength(3)
+  @maxLength(120)
+  text: string
+  @required
+  level: string

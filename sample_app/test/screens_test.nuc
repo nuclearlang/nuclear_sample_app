@@ -1,0 +1,21 @@
+// settle = false: no need to wait for the core to stop.
+ScreensTest
+  @widget("the home shows the last event of the app")
+  home(tester: WidgetTester)
+    ~tester.pumpScreen(HomeScreen(), settle = false)
+    ~tester.pump()
+    expect(find.text("Explore the reactor"), findsOneWidget)
+    Events.publish(ActivityHappened(key = "lab.events.scan"))
+    ~tester.pump()
+    ~tester.pump()
+    expect(find.text("Last event: sensors scanned"), findsOneWidget)
+    ~tester.closeScreen()
+
+  @widget("each button counts its press")
+  gallery(tester: WidgetTester)
+    ~tester.pumpScreen(GalleryScreen(), settle = false)
+    ~tester.pump()
+    ~tester.tap(find.text("Filled"))
+    ~tester.pump()
+    expect(find.text("Presses: 1"), findsOneWidget)
+    ~tester.closeScreen()

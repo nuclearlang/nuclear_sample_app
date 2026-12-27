@@ -1,0 +1,3 @@
+// What failed with characters: Synapsis builds it with the failure's message.
+CharacterError
+  message: string

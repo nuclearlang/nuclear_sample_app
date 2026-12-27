@@ -1,0 +1,12 @@
+---
+description: NuclearLang (.nuc) code
+globs: **/*.nuc
+alwaysApply: false
+---
+
+The `.nuc` files are NuclearLang, not TypeScript nor Dart. Follow AGENTS.md: read
+`nuclear spec --brief --dialect flutter` before writing, and run `nuclear check --json` after each change.
+Make it with the tools (`nuclear gen`, `nuclear make`, the MCP server, `nuclear add`): never write target code for a
+feature. A project of another technology is migrated with MCP `migration_inspect` and the strategy
+`migrate a project into Nuclear`, never line by line. Never change Nuclear (compiler, dialects, installation): a limit
+is reported, not patched.

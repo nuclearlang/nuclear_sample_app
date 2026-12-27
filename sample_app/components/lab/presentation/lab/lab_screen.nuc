@@ -1,0 +1,62 @@
+@screen(route = "/lab", providers = [LabManager], shell = { widget: MainShell, tab: 2 })
+stateless LabScreen
+  build(context: BuildContext) Widget
+    Scaffold(
+      appBar = AppBar(title = Text("lab.lab.title".tr())),
+      body = ListView(
+        padding = EdgeInsets.all(16),
+        children = [
+          Section(
+            title = "lab.result.title".tr(),
+            feature = "Result<LabError, int> · Ok · Err",
+            children = [
+              Text("lab.result.body".tr(), style = TextStyle(color = Chernobyl.muted)),
+              SizedBox(height = 12),
+              Row(
+                children = [
+                  Expanded(child = FilledButton(onPressed = () => LabManager.experiment(80), child = Text("lab.result.safe".tr()))),
+                  SizedBox(width = 10),
+                  Expanded(child = OutlinedButton(onPressed = () => LabManager.experiment(120), child = Text("lab.result.unsafe".tr()))),
+                ],
+              ),
+            ],
+          ),
+          Section(
+            title = "lab.parallel.title".tr(),
+            feature = "~awaitAll([a(), b(), c()])",
+            color = Chernobyl.cyan,
+            children = [
+              Text("lab.parallel.body".tr(), style = TextStyle(color = Chernobyl.muted)),
+              SizedBox(height = 12),
+              FilledButton.icon(onPressed = () => LabManager.scan(), icon = Icon(Icons.sensors), label = Text("lab.parallel.run".tr())),
+            ],
+          ),
+          Section(
+            title = "lab.output.title".tr(),
+            feature = "LabStateBuilder<LabManager>",
+            color = Chernobyl.orange,
+            children = [
+              LabStateBuilder<LabManager>(
+                initial = () => Text("lab.output.empty".tr(), style = TextStyle(color = Chernobyl.muted)),
+                loading = () => LinearProgressIndicator(),
+                done = (power) => line(Icons.check_circle, Chernobyl.primary, "lab.output.done".tr({ "power": power })),
+                error = (e) => line(Icons.error, Chernobyl.error, e.message.tr()),
+                scanned = (scan) => Column(
+                  children = [
+                    ...scan.readings.map((r) => line(Icons.sensors, Chernobyl.cyan, "${r.sensor}: ${r.value} · ${r.millis} ms")),
+                    line(Icons.timer, Chernobyl.primary, "lab.output.total".tr({ "ms": scan.total })),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          Section(title = "lab.stream.title".tr(), feature = "yield · StreamBuilder<int>", children = [GeigerCounter()]),
+        ],
+      ),
+    )
+
+  line(icon: IconData, color: Color, text: string) Widget
+    Padding(
+      padding = EdgeInsets.symmetric(vertical = 4),
+      child = Row(children = [Icon(icon, color = color), SizedBox(width = 10), Expanded(child = Text(text, style = monoStyle(color)))]),
+    )

@@ -1,0 +1,199 @@
+// The toolkit's widgets and Synapsis's popups; its state is local, so it is a stateful with no manager.
+@screen(route = "/gallery", shell = { widget: MainShell, tab: 1 })
+stateful GalleryScreen
+  presses: int = 0
+  shield: boolean = true
+  checked: boolean = false
+  level: Radiation = Radiation.medium
+  power: double = 60
+  chips: string[] = ["alpha"]
+  expanded: boolean = false
+
+  build(context: BuildContext) Widget
+    Scaffold(
+      appBar = AppBar(title = Text("gallery.gallery.title".tr())),
+      body = ListView(
+        padding = EdgeInsets.all(16),
+        children = [buttons(), selection(), popups(context), motion()],
+      ),
+    )
+
+  press() void
+    setState()
+      presses += 1
+
+  buttons() Widget
+    Section(
+      title = "gallery.buttons.title".tr(),
+      feature = "setState · onPressed = press",
+      children = [
+        Wrap(
+          spacing = 10,
+          runSpacing = 10,
+          crossAxisAlignment = WrapCrossAlignment.center,
+          children = [
+            FilledButton(onPressed = press, child = Text("Filled")),
+            FilledButton.tonal(onPressed = press, child = Text("Tonal")),
+            ElevatedButton(onPressed = press, child = Text("Elevated")),
+            OutlinedButton(onPressed = press, child = Text("Outlined")),
+            TextButton(onPressed = press, child = Text("Text")),
+            FilledButton.icon(onPressed = press, icon = Icon(Icons.bolt), label = Text("Icon")),
+            IconButton.filledTonal(onPressed = press, tooltip = "gallery.buttons.add".tr(), icon = Icon(Icons.add)),
+            FloatingActionButton.small(heroTag = null, onPressed = press, tooltip = "gallery.buttons.launch".tr(), child = Icon(Icons.rocket_launch)),
+            FilledButton(onPressed = null, child = Text("gallery.buttons.disabled".tr())),
+          ],
+        ),
+        SizedBox(height = 14),
+        Text("gallery.buttons.presses".tr({ "n": presses }), style = monoStyle(Chernobyl.primary, 16)),
+      ],
+    )
+
+  selection() Widget
+    Section(
+      title = "gallery.selection.title".tr(),
+      feature = "enum Radiation · match",
+      color = Chernobyl.cyan,
+      children = [
+        SegmentedButton<Radiation>(
+          segments = Radiation.values.map((r) => ButtonSegment(value = r, label = Text("gallery.levels.${r.name}".tr()))),
+          selected = Set.of([level]),
+          onSelectionChanged = (picked)
+            setState()
+              level = picked.first
+        ),
+        SizedBox(height = 10),
+        Text("gallery.selection.reading".tr({ "value": reading() }), style = monoStyle(levelColor(), 16)),
+        Slider(
+          value = power,
+          max = 100,
+          divisions = 20,
+          label = "${power.round()}%",
+          onChanged = (value)
+            setState()
+              power = value
+        ),
+        LinearProgressIndicator(value = power / 100, color = levelColor(), borderRadius = BorderRadius.circular(8), minHeight = 8),
+        SwitchListTile(
+          contentPadding = EdgeInsets.zero,
+          title = Text("gallery.selection.shield".tr()),
+          value = shield,
+          onChanged = (value)
+            setState()
+              shield = value
+        ),
+        CheckboxListTile(
+          contentPadding = EdgeInsets.zero,
+          title = Text("gallery.selection.check".tr()),
+          value = checked,
+          onChanged = (value)
+            setState()
+              checked = value ?? false
+        ),
+        Wrap(
+          spacing = 8,
+          children = ["alpha", "beta", "gamma"].map((name) => FilterChip(label = Text(name), selected = name in chips, onSelected = (on) => toggle(name, on))),
+        ),
+      ],
+    )
+
+  toggle(name: string, on: boolean) void
+    setState()
+      chips = on ? [...chips, name] : chips.filter((c) => c != name)
+
+  reading() string
+    match level
+      Radiation.low -> "0.12 µSv/h"
+      Radiation.medium -> "3.60 R/h"
+      Radiation.high -> "15 000 R/h"
+
+  levelColor() Color
+    match level
+      Radiation.low -> Chernobyl.primary
+      Radiation.medium -> Chernobyl.warning
+      Radiation.high -> Chernobyl.error
+
+  popups(context: BuildContext) Widget
+    Section(
+      title = "gallery.popups.title".tr(),
+      feature = "Popups · SynapsisDialog",
+      color = Chernobyl.warning,
+      children = [
+        Wrap(
+          spacing = 10,
+          runSpacing = 10,
+          children = [
+            ...PopupType.values.map((type) => ActionChip(label = Text("toast ${type.name}"), onPressed = () => Popups.toast(context, "gallery.popups.toast".tr(), type = type))),
+            ActionChip(label = Text("snackbar"), onPressed = () => Popups.snackbar(context, "gallery.popups.snack".tr(), action = "gallery.popups.undo".tr(), onAction = press)),
+            ActionChip(label = Text("alert"), onPressed = () => Popups.alert(context, "gallery.popups.alertTitle".tr(), "gallery.popups.alertBody".tr(), type = PopupType.danger)),
+            ActionChip(label = Text("confirm"), onPressed = () => askScram()),
+            ActionChip(label = Text("dialog"), onPressed = () => dialog(context)),
+            ActionChip(label = Text("loading"), onPressed = () => Popups.loading(context, Future.delayed(Duration(seconds = 2)))),
+            ActionChip(label = Text("bottom sheet"), onPressed = () => sheet(context)),
+            ActionChip(label = Text("date picker"), onPressed = () => pickDate()),
+          ],
+        ),
+      ],
+    )
+
+  // ~ waits for the user's answer
+  askScram() void
+    accepted = ~Popups.confirm(context, "gallery.popups.confirmTitle".tr(), "gallery.popups.confirmBody".tr())
+    if mounted
+      Popups.toast(context, accepted ? "gallery.popups.accepted".tr() : "gallery.popups.rejected".tr(), type = accepted ? PopupType.success : PopupType.warning)
+
+  dialog(context: BuildContext) void
+    SynapsisDialog.success(
+      header = Text("gallery.popups.dialogTitle".tr()),
+      onAccept = press,
+      child = Column(mainAxisSize = MainAxisSize.min, children = [ReactorCore(size = 96), SizedBox(height = 12), Text("gallery.popups.dialogBody".tr())]),
+    ).show(context)
+
+  sheet(context: BuildContext) void
+    showModalBottomSheet(
+      context = context,
+      showDragHandle = true,
+      builder = (context) => SafeArea(
+        child = Padding(
+          padding = EdgeInsets.fromLTRB(24, 0, 24, 32),
+          child = Column(mainAxisSize = MainAxisSize.min, children = [ReactorCore(size = 140), SizedBox(height = 16), Text("gallery.popups.sheet".tr(), textAlign = TextAlign.center)]),
+        ),
+      ),
+    )
+
+  pickDate() void
+    now = DateTime.now()
+    date = ~showDatePicker(context = context, initialDate = now, firstDate = DateTime(1986, 4, 26), lastDate = now.add(Duration(days = 365)))
+    if date != null and mounted
+      Popups.toast(context, MaterialLocalizations.of(context).formatFullDate(date), type = PopupType.success)
+
+  motion() Widget
+    Section(
+      title = "gallery.motion.title".tr(),
+      feature = "CustomPainter · AnimatedContainer",
+      color = Chernobyl.orange,
+      children = [
+        GestureDetector(
+          onTap = ()
+            setState()
+              expanded = not expanded
+          child = AnimatedContainer(
+            duration = Duration(milliseconds = 450),
+            curve = Curves.easeInOutCubic,
+            height = expanded ? 220 : 120,
+            alignment = Alignment.center,
+            decoration = BoxDecoration(
+              color = expanded ? Chernobyl.selection : Chernobyl.bgDeep,
+              borderRadius = BorderRadius.circular(expanded ? 40 : 14),
+            ),
+            child = ReactorCore(size = 100),
+          ),
+        ),
+        SizedBox(height = 8),
+        Text("gallery.motion.hint".tr(), style = TextStyle(color = Chernobyl.muted)),
+      ],
+    )
+
+Radiation
+  low
+  medium
+  high

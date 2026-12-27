@@ -1,0 +1,5 @@
+// Global component: gets every ActivityHappened, wherever the user is.
+component ActivityComponent
+  @on(ActivityHappened)
+  record(event: ActivityHappened) void
+    Log.i("activity", data = { "key": event.key })

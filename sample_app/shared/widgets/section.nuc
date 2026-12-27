@@ -1,0 +1,20 @@
+// A titled block of a screen; feature says, in mono, the Nuclear word it shows.
+stateless Section(title: string, feature: string, children: Widget[], color?: Color)
+  build(context: BuildContext) Widget
+    tone = color ?? Chernobyl.primary
+    Padding(
+      padding = EdgeInsets.only(bottom = 16),
+      child = GlowCard(
+        color = tone,
+        child = Column(
+          crossAxisAlignment = CrossAxisAlignment.stretch,
+          children = [
+            Text(title, style = TextStyle(fontSize = 17, fontWeight = FontWeight.w700)),
+            SizedBox(height = 2),
+            Text(feature, style = monoStyle(tone, 12)),
+            SizedBox(height = 14),
+            ...children,
+          ],
+        ),
+      ),
+    )

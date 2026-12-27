@@ -1,0 +1,22 @@
+{
+  "logbook": {
+    "title": "Bitácora",
+    "count": "Notas: {n}",
+    "empty": "El turno aún no tiene notas",
+    "delete": "Borrar nota",
+    "blank": "Escribe algo"
+  },
+  "events": {
+    "added": "nota guardada en la bitácora"
+  },
+  "form": {
+    "title": "Nueva nota",
+    "text": "Qué ocurrió",
+    "save": "Guardar"
+  },
+  "levels": {
+    "info": "Info",
+    "warning": "Aviso",
+    "danger": "Peligro"
+  }
+}

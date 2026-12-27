@@ -1,0 +1,73 @@
+@screen(route = "/logbook", providers = [LogbookManager, EntryFormManager], transition = ScreenTransition.slide)
+stateless LogbookScreen
+  build(context: BuildContext) Widget
+    Scaffold(
+      appBar = AppBar(title = Text("logbook.logbook.title".tr())),
+      body = ListView(
+        padding = EdgeInsets.all(16),
+        children = [
+          Section(title = "logbook.form.title".tr(), feature = "SynapsisForm · @required @minLength(3)", children = [entryForm(context)]),
+          LogbookStateBuilder<LogbookManager>(
+            loading = () => LinearProgressIndicator(),
+            full = (entries) => Section(
+              title = "logbook.logbook.count".tr({ "n": entries.length }),
+              feature = "local<ShiftNote>().orderBy(\"id\")",
+              color = Chernobyl.orange,
+              children = entries.isEmpty ? [Text("logbook.logbook.empty".tr(), style = TextStyle(color = Chernobyl.muted))] : entries.map((e) => row(context, e)),
+            ),
+            error = (e) => ErrorView(message = e.message.tr(), onRetry = () => LogbookManager.load()),
+          ),
+        ],
+      ),
+    )
+
+  entryForm(context: BuildContext) Widget
+    SynapsisForm(
+      manager = EntryFormManager,
+      onSubmit = (form)
+        ~LogbookManager.add(form)
+        if context.mounted
+          EntryFormManager.reset()
+      child = Column(
+        crossAxisAlignment = CrossAxisAlignment.stretch,
+        children = [
+          FormTextField("text", label = "logbook.form.text".tr()),
+          SizedBox(height = 12),
+          FormInput<string>(
+            "level",
+            builder = (context, value, error, change) => Column(
+              crossAxisAlignment = CrossAxisAlignment.start,
+              children = [
+                Wrap(
+                  spacing = 8,
+                  children = ["info", "warning", "danger"].map((level) => ChoiceChip(label = Text("logbook.levels.${level}".tr()), selected = value == level, onSelected = (on) => change(level))),
+                ),
+                if error != null Text(error, style = TextStyle(color = Chernobyl.error, fontSize = 12)),
+              ],
+            ),
+          ),
+          SizedBox(height = 12),
+          FormSubmit(child = Text("logbook.form.save".tr())),
+        ],
+      ),
+    )
+
+  row(context: BuildContext, entry: ShiftNote) Widget
+    ListTile(
+      contentPadding = EdgeInsets.zero,
+      leading = Icon(Icons.circle, size = 14, color = levelColor(entry.level)),
+      title = Text(entry.text),
+      subtitle = Text("logbook.levels.${entry.level}".tr()),
+      trailing = IconButton(tooltip = "logbook.logbook.delete".tr(), icon = Icon(Icons.delete_outline), onPressed = () => askDelete(context, entry)),
+    )
+
+  askDelete(context: BuildContext, entry: ShiftNote) void
+    manager = context.read<LogbookManager>()
+    if ~Popups.confirm(context, "logbook.logbook.delete".tr(), entry.text)
+      manager.remove(entry.id!)
+
+  levelColor(level: string) Color
+    match level
+      "danger" -> Chernobyl.error
+      "warning" -> Chernobyl.warning
+      _ -> Chernobyl.primary

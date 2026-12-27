@@ -1,0 +1,10 @@
+// Shows one now. The permission is asked here, when the user sees why, never when the app starts.
+usecase ShowAlertUseCase
+  (notifications: NotificationManager)
+
+  exec(title: string, body: string) Result<string, AppNotification[]>
+    if not ~notifications.requestPermission()
+      return Err("alerts.alerts.denied")
+    ~notifications.show(AppNotification(id = 1, title = title, body = body, route = "/alert/1"))
+    Events.publish(ActivityHappened(key = "alerts.events.shown"))
+    Ok(~notifications.scheduled())

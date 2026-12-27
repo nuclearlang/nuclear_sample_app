@@ -1,0 +1,37 @@
+{
+  "alerts": {
+    "title": "Local notifications",
+    "denied": "Notifications are off: allow them in the system settings."
+  },
+  "events": {
+    "shown": "notification sent",
+    "scheduled": "notification scheduled"
+  },
+  "note": {
+    "title": "Reactor 4",
+    "now": "A new reading arrived. Tap to see it.",
+    "later": "Time to check the core. Tap to open it."
+  },
+  "now": {
+    "title": "Right now",
+    "body": "The permission is asked the first time.",
+    "send": "Notify me"
+  },
+  "later": {
+    "title": "Scheduled",
+    "seconds": "In 10 s",
+    "minute": "In 1 min",
+    "daily": "Every day"
+  },
+  "pending": {
+    "title": "Pending",
+    "empty": "Nothing scheduled",
+    "cancel": "Cancel",
+    "cancelAll": "Cancel all",
+    "refresh": "Refresh"
+  },
+  "detail": {
+    "title": "Alert #{id}",
+    "body": "A notification opens this screen with its route."
+  }
+}

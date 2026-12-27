@@ -1,0 +1,40 @@
+AlertsTest
+  @test("a notification is shown now, with the route it opens")
+  shows()
+    expect(~AlertsComponent.show("Reactor", "Now"), isOk)
+    expect(NotificationsTest.shown.map((n) => n.route), ["/alert/1"])
+
+  @test("two scheduled ones have their own id and are cancelled one by one")
+  schedules()
+    ~AlertsComponent.schedule("A", "a", Duration(minutes = 5), Repeat.none)
+    ~AlertsComponent.schedule("B", "b", Duration(minutes = 5), Repeat.daily)
+    match ~AlertsComponent.cancel(2)
+      Ok(left) -> expect(left.map((n) => n.title), ["B"])
+      Err(e) -> fail(e)
+
+  @test("without permission nothing is shown")
+  denied()
+    NotificationsTest.granted = false
+    expect(~AlertsComponent.show("Reactor", "Now"), isErrWith("alerts.alerts.denied"))
+    expect(NotificationsTest.shown.isEmpty)
+
+  @widget("a tap opens its screen, also over a pushed one")
+  opens(tester: WidgetTester)
+    // startSynapsis connects the router; a test starts without it
+    NotificationManager.openRoute = (route) => openRoute(appRouter, route)
+    // the whole app: past the splash, then a screen on top of the tabs
+    ~tester.pumpWidget(App())
+    ~tester.pump(Duration(seconds = 3))
+    ~tester.pump(Duration(seconds = 1))
+    ~tester.scrollUntilVisible(find.text("Logbook"), 200)
+    ~tester.tap(find.text("Logbook"))
+    ~tester.pump()
+    ~tester.pump(Duration(seconds = 1))
+    expect(find.text("New entry"), findsOneWidget)
+    NotificationsTest.tap(AppNotification(id = 2, title = "Reactor", body = "Now", route = "/alert/2"))
+    ~tester.pump()
+    ~tester.pump(Duration(seconds = 1))
+    ~tester.pump()
+    ~tester.pump(Duration(seconds = 1))
+    expect(find.text("Alert #2"), findsOneWidget)
+    ~tester.closeScreen()

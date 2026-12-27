@@ -1,0 +1,11 @@
+@stateModel(LoginState)
+statemanager LoginManager
+  (session: SessionComponent)
+
+  @state(LoginState.loading)
+  loading()
+
+  @before(loading)
+  @state(LoginState.done)
+  signIn(form: SignInForm) Result<SessionError, Crew>
+    ~session.signIn(form.name, form.clearance)

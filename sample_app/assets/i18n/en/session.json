@@ -1,0 +1,36 @@
+{
+  "events": {
+    "signedIn": "session started"
+  },
+  "login": {
+    "title": "Sign in",
+    "who": "Who is on shift?",
+    "name": "Name",
+    "nameHint": "Anyone but Dyatlov",
+    "code": "4-digit code",
+    "badCode": "The code has 4 digits",
+    "banned": "Dyatlov may not enter",
+    "clearance": "Ask for clearance",
+    "submit": "Enter",
+    "demo": "Sample session: any code works and nothing leaves the phone.",
+    "hi": "On shift: {name}",
+    "enter": "Go to control"
+  },
+  "control": {
+    "title": "Control",
+    "session": "Session",
+    "access": "Protected screen",
+    "accessBody": "It needs a session, the operator role and clearance.",
+    "open": "Open the control room",
+    "language": "Language",
+    "withClearance": "Operator · with clearance",
+    "noClearance": "Operator · no clearance",
+    "signOut": "Sign out",
+    "signOutBody": "The session is deleted from this phone."
+  },
+  "room": {
+    "title": "Control room",
+    "status": "CORE STABLE",
+    "body": "The router checked the session, the role and the guard."
+  }
+}

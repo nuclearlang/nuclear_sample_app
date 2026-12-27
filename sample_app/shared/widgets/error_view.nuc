@@ -1,0 +1,18 @@
+// What failed, and the way to try again.
+stateless ErrorView(message: string, onRetry: VoidCallback)
+  build(context: BuildContext) Widget
+    Center(
+      child = Padding(
+        padding = EdgeInsets.all(24),
+        child = Column(
+          mainAxisSize = MainAxisSize.min,
+          children = [
+            Icon(Icons.warning_amber_rounded, size = 48, color = Chernobyl.warning),
+            SizedBox(height = 12),
+            Text(message, textAlign = TextAlign.center),
+            SizedBox(height = 16),
+            OutlinedButton.icon(onPressed = onRetry, icon = Icon(Icons.refresh), label = Text("shared.retry".tr())),
+          ],
+        ),
+      ),
+    )

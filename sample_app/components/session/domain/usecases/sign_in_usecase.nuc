@@ -1,0 +1,10 @@
+// A sample session with no backend: any name gets in, nothing is sent nor checked.
+usecase SignInUseCase
+  (session: SessionManager)
+
+  exec(name: string, clearance: boolean) Result<SessionError, Crew>
+    crew = Crew(name = name, clearance = clearance)
+    ~session.start(crew, roles = ["operator"])
+    ~session.set("clearance", clearance)
+    Events.publish(ActivityHappened(key = "session.events.signedIn"))
+    Ok(crew)

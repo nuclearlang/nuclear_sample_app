@@ -1,0 +1,8 @@
+// Who signed in: it is stored as the session's data.
+Crew
+  name: string
+  clearance: boolean
+
+// message is a translation key.
+SessionError
+  message: string

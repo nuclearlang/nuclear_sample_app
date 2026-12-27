@@ -1,0 +1,6 @@
+// CharacterPageInfo, as the API answers it.
+CharacterPageInfo
+  count: int
+  next?: string
+  pages: int
+  prev?: string

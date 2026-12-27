@@ -1,0 +1,3 @@
+// Something the user did in any component; the home screen shows the last one. key: its translation.
+event ActivityHappened
+  key: string

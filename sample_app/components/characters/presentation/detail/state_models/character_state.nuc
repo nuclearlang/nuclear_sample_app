@@ -1,0 +1,2 @@
+CharacterState
+  (full: Character, error: CharacterError, loading: boolean)

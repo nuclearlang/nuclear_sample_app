@@ -1,0 +1,5 @@
+// What the screens and the other components see of characters: an alias for each of its use cases.
+appcomponent CharactersComponent
+  listCharacters() = ListCharacters.exec
+  getCharacter() = GetCharacter.exec
+  searchCharacters() = SearchCharacters.exec

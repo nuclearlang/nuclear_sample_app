@@ -1,0 +1,12 @@
+// The platform this project is written for and the dialect it is built with.
+synapsis(platform = "mobile", dialect = "flutter")
+
+// Local notifications need no provider.
+plugins(notifications = true)
+
+app(
+  name = "sample_app",
+  description = "Every feature of NuclearLang and Synapsis in one mobile app, in the Chernobyl theme.",
+  version = "1.0.0+1",
+  usesMaterialDesign = true,
+)

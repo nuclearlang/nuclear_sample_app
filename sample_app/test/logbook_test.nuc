@@ -1,0 +1,25 @@
+LogbookTest
+  @test("an entry is saved on the device, newest first, and removed")
+  saves()
+    ~LogbookComponent.add(" Shift started ", "info")
+    ~LogbookComponent.add("Alarm", "danger")
+    match ~LogbookComponent.list()
+      Ok(entries) ->
+        expect(entries.map((e) => e.text), ["Alarm", "Shift started"])
+        ~LogbookComponent.remove(entries[0].id!)
+      Err(e) -> fail(e.message)
+    match ~LogbookComponent.list()
+      Ok(entries) -> expect(entries.map((e) => e.text), ["Shift started"])
+      Err(e) -> fail(e.message)
+
+  @test("a blank entry is refused")
+  blank()
+    expect(~LogbookComponent.add("   ", "info"), isErrWith(LogbookError(message = "logbook.logbook.blank")))
+
+  @widget("the form saves an entry and the list shows it")
+  form(tester: WidgetTester)
+    ~tester.pumpScreen(LogbookScreen())
+    ~tester.enterTextIn("What happened", "Valve open")
+    ~tester.tapText("Warning")
+    ~tester.tapText("Save")
+    expect(find.text("Entries: 1"), findsOneWidget)

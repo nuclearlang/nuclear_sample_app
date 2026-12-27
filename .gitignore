@@ -1,0 +1,6 @@
+# generated: nuclear build writes them again
+build/
+.nuclear/
+# machine-specific, written by nuclear
+.workspace/*.code-workspace
+.env*.local

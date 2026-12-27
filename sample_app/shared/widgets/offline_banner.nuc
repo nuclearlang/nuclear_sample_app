@@ -1,0 +1,12 @@
+stateless OfflineBanner
+  build(context: BuildContext) Widget
+    Material(
+      color = Chernobyl.error,
+      child = SafeArea(
+        bottom = false,
+        child = Padding(
+          padding = EdgeInsets.all(10),
+          child = Text("shared.offline".tr(), textAlign = TextAlign.center, style = TextStyle(color = Chernobyl.bg, fontWeight = FontWeight.w700)),
+        ),
+      ),
+    )

@@ -1,0 +1,4 @@
+// CharacterPage, as the API answers it.
+CharacterPage
+  info: CharacterPageInfo
+  results: Character[]

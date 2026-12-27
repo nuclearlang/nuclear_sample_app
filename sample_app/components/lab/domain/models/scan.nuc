@@ -1,0 +1,4 @@
+// Every sensor read at once: total is less than the sum of their times.
+Scan
+  readings: Reading[]
+  total: int

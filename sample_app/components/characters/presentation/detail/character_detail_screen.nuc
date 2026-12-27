@@ -1,0 +1,31 @@
+// /characters/7 opens it with id = 7.
+@screen(route = "/characters/:id", providers = [CharacterManager], transition = ScreenTransition.fade)
+stateful CharacterDetailScreen(id: int)
+  initState() void
+    CharacterManager.load(id)
+
+  build(context: BuildContext) Widget
+    Scaffold(
+      appBar = AppBar(title = Text("characters.detail.title".tr({ "id": id }))),
+      body = CharacterStateBuilder<CharacterManager>(
+        initial = () => SizedBox.shrink(),
+        loading = () => Center(child = CircularProgressIndicator()),
+        full = (character) => ListView(
+          padding = EdgeInsets.all(16),
+          children = [
+            ClipRRect(borderRadius = BorderRadius.circular(24), child = AspectRatio(aspectRatio = 1, child = CharacterImage(url = character.image))),
+            SizedBox(height = 16),
+            Text(character.name, style = TextStyle(fontSize = 28, fontWeight = FontWeight.w800)),
+            Text("${character.status} · ${character.species}", style = monoStyle(statusColor(character.status), 14)),
+            SizedBox(height = 16),
+            fact(Icons.public, "characters.detail.origin".tr(), character.origin.name),
+            fact(Icons.place, "characters.detail.location".tr(), character.location.name),
+            fact(Icons.movie, "characters.detail.episodes".tr(), "${character.episode.length}"),
+          ],
+        ),
+        error = (e) => ErrorView(message = e.message, onRetry = () => CharacterManager.load(id)),
+      ),
+    )
+
+  fact(icon: IconData, name: string, value: string) Widget
+    ListTile(contentPadding = EdgeInsets.zero, leading = Icon(icon, color = Chernobyl.primary), title = Text(value), subtitle = Text(name))

@@ -1,0 +1,42 @@
+{
+  "gallery": {
+    "title": "Widgets"
+  },
+  "levels": {
+    "low": "Baja",
+    "medium": "Media",
+    "high": "Alta"
+  },
+  "buttons": {
+    "title": "Botones",
+    "add": "Sumar uno",
+    "launch": "Lanzar",
+    "disabled": "Deshabilitado",
+    "presses": "Pulsaciones: {n}"
+  },
+  "selection": {
+    "title": "Selección",
+    "reading": "Lectura: {value}",
+    "shield": "Escudo activo",
+    "check": "Lista verificada"
+  },
+  "popups": {
+    "title": "Popups",
+    "toast": "Lectura dentro de los límites",
+    "snack": "Válvula cerrada",
+    "undo": "Deshacer",
+    "alertTitle": "Temperatura del núcleo",
+    "alertBody": "Está por encima del límite.",
+    "confirmTitle": "¿Pulsar AZ-5?",
+    "confirmBody": "Todas las barras de control entran a la vez.",
+    "accepted": "Apagado iniciado",
+    "rejected": "Apagado cancelado",
+    "dialogTitle": "Reactor estable",
+    "dialogBody": "Cualquier widget cabe en un diálogo.",
+    "sheet": "Un bottom sheet con el mismo painter."
+  },
+  "motion": {
+    "title": "Movimiento",
+    "hint": "Toca el núcleo para expandirlo"
+  }
+}

@@ -1,0 +1,20 @@
+@stateModel(LogbookState)
+statemanager LogbookManager
+  (logbook: LogbookComponent)
+    load()
+
+  @state(LogbookState.loading)
+  loading()
+
+  @before(loading)
+  @state(LogbookState.full)
+  load() Result<LogbookError, ShiftNote[]>
+    ~logbook.list()
+
+  @state(LogbookState.full)
+  add(form: EntryForm) Result<LogbookError, ShiftNote[]>
+    ~logbook.add(form.text, form.level)
+
+  @state(LogbookState.full)
+  remove(id: int) Result<LogbookError, ShiftNote[]>
+    ~logbook.remove(id)

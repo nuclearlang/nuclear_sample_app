@@ -1,0 +1,31 @@
+// The characters of a public API, as a grid.
+@screen(route = "/characters", providers = [CharactersManager], transition = ScreenTransition.slide)
+stateless CharactersScreen
+  build(context: BuildContext) Widget
+    Scaffold(
+      appBar = AppBar(title = Text("characters.list.title".tr())),
+      body = Column(
+        children = [
+          Padding(
+            padding = EdgeInsets.fromLTRB(16, 4, 16, 12),
+            child = TextField(
+              textInputAction = TextInputAction.search,
+              decoration = InputDecoration(prefixIcon = Icon(Icons.search), labelText = "characters.list.search".tr()),
+              onSubmitted = (text) => CharactersManager.search(text),
+            ),
+          ),
+          Expanded(
+            child = CharactersStateBuilder<CharactersManager>(
+              loading = () => Center(child = CircularProgressIndicator()),
+              full = (items) => GridView.builder(
+                padding = EdgeInsets.fromLTRB(16, 0, 16, 24),
+                gridDelegate = SliverGridDelegateWithMaxCrossAxisExtent(maxCrossAxisExtent = 220, mainAxisExtent = 230, crossAxisSpacing = 12, mainAxisSpacing = 12),
+                itemCount = items.length,
+                itemBuilder = (context, index) => CharacterCard(character = items[index]),
+              ),
+              error = (e) => ErrorView(message = e.message, onRetry = () => CharactersManager.load(1)),
+            ),
+          ),
+        ],
+      ),
+    )

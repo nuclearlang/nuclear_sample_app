@@ -1,0 +1,32 @@
+{
+  "lab": {
+    "title": "Async lab",
+    "overload": "Overload: the power passed 100 %"
+  },
+  "events": {
+    "scan": "sensors scanned",
+    "experiment": "experiment done"
+  },
+  "result": {
+    "title": "Success or failure",
+    "body": "The use case answers a Result: the failure is a value, not an exception.",
+    "safe": "80 % power",
+    "unsafe": "120 % power"
+  },
+  "parallel": {
+    "title": "In parallel",
+    "body": "Three simulated sensors take 2.5 s one by one; together, as long as the slowest.",
+    "run": "Scan sensors"
+  },
+  "output": {
+    "title": "State",
+    "empty": "Run something above",
+    "done": "Output: {power} MW",
+    "total": "Total: {ms} ms"
+  },
+  "stream": {
+    "title": "Geiger stream",
+    "start": "Start",
+    "stop": "Stop"
+  }
+}

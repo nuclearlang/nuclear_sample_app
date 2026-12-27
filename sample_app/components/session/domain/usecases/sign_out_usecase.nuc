@@ -1,0 +1,7 @@
+// Deletes the session from the device and publishes SessionEnded.
+usecase SignOutUseCase
+  (session: SessionManager)
+
+  exec() Result<SessionError, boolean>
+    ~session.destroy()
+    Ok(true)

@@ -1,0 +1,6 @@
+usecase RemoveEntryUseCase
+  (repository: LogbookRepository)
+
+  exec(id: int) Result<LogbookError, ShiftNote[]>
+    ~repository.remove(id)
+    Ok(~repository.all())

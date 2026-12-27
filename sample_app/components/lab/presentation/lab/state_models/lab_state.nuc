@@ -1,0 +1,3 @@
+// The states of the laboratory: initial until something runs.
+LabState
+  (scanned: Scan, done: int, error: LabError, loading: boolean)

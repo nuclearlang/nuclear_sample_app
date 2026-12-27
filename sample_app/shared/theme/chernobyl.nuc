@@ -1,0 +1,76 @@
+// The palette of NuclearLang's Chernobyl theme, the one of its editors.
+Chernobyl
+  static bg: Color = Color(0xff0b0f0b)
+  static bgDeep: Color = Color(0xff080b08)
+  static surface: Color = Color(0xff1a1f1a)
+  static surfaceLow: Color = Color(0xff111611)
+  static border: Color = Color(0xff2a332a)
+  static fg: Color = Color(0xffd9e4d2)
+  static muted: Color = Color(0xff8a9a8a)
+  static primary: Color = Color(0xffa7ff00)
+  static accent: Color = Color(0xff64ff00)
+  static warning: Color = Color(0xffffd600)
+  static error: Color = Color(0xffff4b4b)
+  static selection: Color = Color(0xff375208)
+  static cyan: Color = Color(0xff2fe0f0)
+  static orange: Color = Color(0xffff8a3d)
+  static mint: Color = Color(0xff9cf0c8)
+
+chernobylTheme() ThemeData
+  scheme = ColorScheme.dark(
+    primary = Chernobyl.primary,
+    onPrimary = Chernobyl.bg,
+    primaryContainer = Chernobyl.selection,
+    onPrimaryContainer = Chernobyl.primary,
+    secondary = Chernobyl.accent,
+    onSecondary = Chernobyl.bg,
+    secondaryContainer = Chernobyl.selection,
+    onSecondaryContainer = Chernobyl.primary,
+    tertiary = Chernobyl.warning,
+    onTertiary = Chernobyl.bg,
+    error = Chernobyl.error,
+    onError = Chernobyl.bg,
+    surface = Chernobyl.bg,
+    onSurface = Chernobyl.fg,
+    onSurfaceVariant = Chernobyl.muted,
+    surfaceContainerLowest = Chernobyl.bgDeep,
+    surfaceContainerLow = Chernobyl.surfaceLow,
+    surfaceContainer = Chernobyl.surfaceLow,
+    surfaceContainerHigh = Chernobyl.surface,
+    surfaceContainerHighest = Chernobyl.surface,
+    outline = Chernobyl.muted,
+    outlineVariant = Chernobyl.border,
+  )
+  shape = RoundedRectangleBorder(borderRadius = BorderRadius.circular(12))
+  ThemeData(
+    useMaterial3 = true,
+    colorScheme = scheme,
+    scaffoldBackgroundColor = Chernobyl.bg,
+    appBarTheme = AppBarTheme(
+      backgroundColor = Chernobyl.bg,
+      foregroundColor = Chernobyl.fg,
+      surfaceTintColor = Colors.transparent,
+      centerTitle = false,
+      titleTextStyle = TextStyle(color = Chernobyl.fg, fontSize = 22, fontWeight = FontWeight.w700),
+    ),
+    cardTheme = CardThemeData(
+      color = Chernobyl.surfaceLow,
+      elevation = 0,
+      margin = EdgeInsets.zero,
+      clipBehavior = Clip.antiAlias,
+      shape = RoundedRectangleBorder(borderRadius = BorderRadius.circular(18), side = BorderSide(color = Chernobyl.border)),
+    ),
+    navigationBarTheme = NavigationBarThemeData(backgroundColor = Chernobyl.bgDeep, indicatorColor = Chernobyl.selection),
+    filledButtonTheme = FilledButtonThemeData(style = FilledButton.styleFrom(shape = shape, minimumSize = Size(64, 48))),
+    outlinedButtonTheme = OutlinedButtonThemeData(style = OutlinedButton.styleFrom(shape = shape, minimumSize = Size(64, 48))),
+    inputDecorationTheme = InputDecorationThemeData(
+      filled = true,
+      fillColor = Chernobyl.surfaceLow,
+      border = OutlineInputBorder(borderRadius = BorderRadius.circular(12)),
+      enabledBorder = OutlineInputBorder(borderRadius = BorderRadius.circular(12), borderSide = BorderSide(color = Chernobyl.border)),
+    ),
+    dividerTheme = DividerThemeData(color = Chernobyl.border),
+  )
+
+// Readings, routes and code.
+monoStyle(color: Color, size: double = 13) TextStyle = TextStyle(fontFamily = "monospace", color = color, fontSize = size, fontWeight = FontWeight.w600)

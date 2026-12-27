@@ -1,0 +1,14 @@
+// Shows one later, also with the app closed. The route is the screen a tap opens.
+usecase ScheduleAlertUseCase
+  (notifications: NotificationManager)
+
+  exec(title: string, body: string, wait: Duration, repeat: Repeat) Result<string, AppNotification[]>
+    if not ~notifications.requestPermission()
+      return Err("alerts.alerts.denied")
+    // 1 is the one shown at once
+    last = (~notifications.scheduled()).fold(1, (top, n) => Math.max(top, n.id))
+    id = last + 1
+    note = AppNotification(id = id, title = title, body = body, route = "/alert/${id}")
+    ~notifications.schedule(note, DateTime.now().add(wait), repeat = repeat)
+    Events.publish(ActivityHappened(key = "alerts.events.scheduled"))
+    Ok(~notifications.scheduled())

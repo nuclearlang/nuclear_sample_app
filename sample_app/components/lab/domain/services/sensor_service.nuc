@@ -1,0 +1,5 @@
+// The sensors are simulated: each one answers after its own delay.
+service SensorService
+  read(sensor: string, value: int, millis: int) Reading
+    ~delay(millis)
+    Reading(sensor = sensor, value = value, millis = millis)

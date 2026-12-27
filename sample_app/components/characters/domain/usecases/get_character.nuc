@@ -1,0 +1,4 @@
+// One character by its id.
+usecase GetCharacter(repository: CharacterRepository)
+  exec(id: int) Result<CharacterError, Character>
+    ~repository.one(id)

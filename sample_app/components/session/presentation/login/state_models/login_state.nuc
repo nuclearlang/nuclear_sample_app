@@ -1,0 +1,2 @@
+LoginState
+  (done: Crew, error: SessionError, loading: boolean)

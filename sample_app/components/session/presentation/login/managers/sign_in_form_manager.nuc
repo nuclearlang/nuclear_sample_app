@@ -1,0 +1,10 @@
+@form(SignInForm)
+formmanager SignInFormManager
+  (session: SessionComponent)
+
+  // a remote validation: 400 ms after the last key
+  @validate("name")
+  allowed(value: string) string?
+    match ~session.nameAllowed(value)
+      Ok(free) -> free ? null : "session.login.banned"
+      Err(e) -> e.message

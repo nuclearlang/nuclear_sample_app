@@ -1,0 +1,9 @@
+// One page of characters; when the API does not answer, the ones the phone keeps.
+usecase ListCharacters(repository: CharacterRepository)
+  exec(page: int) Result<CharacterError, Character[]>
+    found: Result<CharacterError, CharacterPage> = ~repository.page(page)
+    match found
+      Ok(fresh) -> Ok(~repository.keep(fresh.results))
+      Err(e) ->
+        rows = ~repository.kept()
+        rows.isEmpty ? Err(e) : Ok(rows)

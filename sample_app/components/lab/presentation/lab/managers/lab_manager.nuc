@@ -1,0 +1,16 @@
+@stateModel(LabState)
+statemanager LabManager
+  (lab: LabComponent)
+
+  @state(LabState.loading)
+  loading()
+
+  @before(loading)
+  @state(LabState.scanned)
+  scan() Result<LabError, Scan>
+    ~lab.scan()
+
+  @before(loading)
+  @state(LabState.done)
+  experiment(power: int) Result<LabError, int>
+    ~lab.experiment(power)

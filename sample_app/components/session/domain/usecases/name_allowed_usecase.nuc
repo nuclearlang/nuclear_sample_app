@@ -1,0 +1,5 @@
+// Stands for a question to a backend: it takes a moment to answer.
+usecase NameAllowedUseCase
+  exec(name: string) Result<SessionError, boolean>
+    ~delay(300)
+    Ok(name.trim().lower() != "dyatlov")

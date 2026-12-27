@@ -1,0 +1,22 @@
+{
+  "logbook": {
+    "title": "Logbook",
+    "count": "Entries: {n}",
+    "empty": "The shift has no entries yet",
+    "delete": "Delete entry",
+    "blank": "Write something"
+  },
+  "events": {
+    "added": "logbook entry saved"
+  },
+  "form": {
+    "title": "New entry",
+    "text": "What happened",
+    "save": "Save"
+  },
+  "levels": {
+    "info": "Info",
+    "warning": "Warning",
+    "danger": "Danger"
+  }
+}

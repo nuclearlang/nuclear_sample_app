@@ -1,0 +1,11 @@
+// A panel with a soft glow of its color.
+stateless GlowCard(child: Widget, color?: Color, onTap?: VoidCallback)
+  build(context: BuildContext) Widget
+    tone = color ?? Chernobyl.primary
+    DecoratedBox(
+      decoration = BoxDecoration(
+        borderRadius = BorderRadius.circular(18),
+        boxShadow = [BoxShadow(color = tone.withValues(alpha = 0.08), blurRadius = 18)],
+      ),
+      child = Card(child = InkWell(onTap = onTap, child = Padding(padding = EdgeInsets.all(16), child = child))),
+    )

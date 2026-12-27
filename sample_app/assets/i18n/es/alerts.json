@@ -1,0 +1,37 @@
+{
+  "alerts": {
+    "title": "Notificaciones locales",
+    "denied": "Las notificaciones están desactivadas: permítelas en los ajustes del sistema."
+  },
+  "events": {
+    "shown": "notificación enviada",
+    "scheduled": "notificación programada"
+  },
+  "note": {
+    "title": "Reactor 4",
+    "now": "Llegó una nueva lectura. Toca para verla.",
+    "later": "Hora de revisar el núcleo. Toca para abrirlo."
+  },
+  "now": {
+    "title": "Ahora mismo",
+    "body": "El permiso se pide la primera vez.",
+    "send": "Notificarme"
+  },
+  "later": {
+    "title": "Programadas",
+    "seconds": "En 10 s",
+    "minute": "En 1 min",
+    "daily": "Cada día"
+  },
+  "pending": {
+    "title": "Pendientes",
+    "empty": "Nada programado",
+    "cancel": "Cancelar",
+    "cancelAll": "Cancelar todas",
+    "refresh": "Actualizar"
+  },
+  "detail": {
+    "title": "Alerta #{id}",
+    "body": "Una notificación abre esta pantalla con su ruta."
+  }
+}

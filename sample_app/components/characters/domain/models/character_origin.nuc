@@ -1,0 +1,4 @@
+// CharacterOrigin, as the API answers it.
+CharacterOrigin
+  name: string
+  url: string

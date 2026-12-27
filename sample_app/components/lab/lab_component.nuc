@@ -1,0 +1,3 @@
+appcomponent LabComponent
+  scan() = ScanSensorsUseCase.exec
+  experiment() = RunExperimentUseCase.exec

@@ -1,0 +1,11 @@
+// The entries live only on the device: queries on the local table, no request.
+@repository(path = "logbook")
+repository LogbookRepository
+  all() ShiftNote[]
+    ~local<ShiftNote>().orderBy("id", desc = true).getMany()
+
+  add(entry: ShiftNote) ShiftNote
+    ~local<ShiftNote>().save(entry)
+
+  remove(id: int) boolean
+    ~local<ShiftNote>().remove(id)

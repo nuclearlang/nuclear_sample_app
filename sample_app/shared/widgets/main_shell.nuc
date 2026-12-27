@@ -1,0 +1,17 @@
+// Screens with shell = { widget: MainShell, tab: n } are its tabs; each one keeps its own stack.
+stateless MainShell(navigator: StatefulNavigationShell)
+  build(context: BuildContext) Widget
+    Scaffold(
+      body = navigator,
+      bottomNavigationBar = NavigationBar(
+        selectedIndex = navigator.currentIndex,
+        onDestinationSelected = (index) => navigator.goBranch(index),
+        destinations = [
+          NavigationDestination(icon = Icon(Icons.home_outlined), selectedIcon = Icon(Icons.home), label = "shared.tabs.home".tr()),
+          NavigationDestination(icon = Icon(Icons.widgets_outlined), selectedIcon = Icon(Icons.widgets), label = "shared.tabs.gallery".tr()),
+          NavigationDestination(icon = Icon(Icons.science_outlined), selectedIcon = Icon(Icons.science), label = "shared.tabs.lab".tr()),
+          NavigationDestination(icon = Icon(Icons.notifications_outlined), selectedIcon = Icon(Icons.notifications), label = "shared.tabs.alerts".tr()),
+          NavigationDestination(icon = Icon(Icons.shield_outlined), selectedIcon = Icon(Icons.shield), label = "shared.tabs.control".tr()),
+        ],
+      ),
+    )

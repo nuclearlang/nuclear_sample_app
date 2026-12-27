@@ -1,0 +1,36 @@
+{
+  "events": {
+    "signedIn": "sesión iniciada"
+  },
+  "login": {
+    "title": "Iniciar sesión",
+    "who": "¿Quién está de turno?",
+    "name": "Nombre",
+    "nameHint": "Cualquiera menos Dyatlov",
+    "code": "Código de 4 dígitos",
+    "badCode": "El código tiene 4 dígitos",
+    "banned": "Dyatlov no puede entrar",
+    "clearance": "Solicitar autorización",
+    "submit": "Entrar",
+    "demo": "Sesión de muestra: cualquier código sirve y nada sale del teléfono.",
+    "hi": "De turno: {name}",
+    "enter": "Ir a control"
+  },
+  "control": {
+    "title": "Control",
+    "session": "Sesión",
+    "access": "Pantalla protegida",
+    "accessBody": "Necesita una sesión, el rol operator y autorización.",
+    "open": "Abrir la sala de control",
+    "language": "Idioma",
+    "withClearance": "Operator · con autorización",
+    "noClearance": "Operator · sin autorización",
+    "signOut": "Cerrar sesión",
+    "signOutBody": "La sesión se borra de este teléfono."
+  },
+  "room": {
+    "title": "Sala de control",
+    "status": "NÚCLEO ESTABLE",
+    "body": "El router comprobó la sesión, el rol y el guard."
+  }
+}

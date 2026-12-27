@@ -1,0 +1,76 @@
+@screen(route = "/alerts", providers = [AlertsManager], shell = { widget: MainShell, tab: 3 })
+stateless AlertsScreen
+  build(context: BuildContext) Widget
+    Scaffold(
+      appBar = AppBar(title = Text("alerts.alerts.title".tr())),
+      body = ListView(
+        padding = EdgeInsets.all(16),
+        children = [
+          Section(
+            title = "alerts.now.title".tr(),
+            feature = "notifications.show(note)",
+            children = [
+              Text("alerts.now.body".tr(), style = TextStyle(color = Chernobyl.muted)),
+              SizedBox(height = 12),
+              FilledButton.icon(
+                onPressed = () => AlertsManager.show("alerts.note.title".tr(), "alerts.note.now".tr()),
+                icon = Icon(Icons.notifications_active),
+                label = Text("alerts.now.send".tr()),
+              ),
+            ],
+          ),
+          Section(
+            title = "alerts.later.title".tr(),
+            feature = "notifications.schedule(note, at, repeat)",
+            color = Chernobyl.warning,
+            children = [
+              Wrap(
+                spacing = 10,
+                runSpacing = 10,
+                children = [
+                  later(context, "alerts.later.seconds", Duration(seconds = 10), Repeat.none),
+                  later(context, "alerts.later.minute", Duration(minutes = 1), Repeat.none),
+                  later(context, "alerts.later.daily", Duration(minutes = 1), Repeat.daily),
+                ],
+              ),
+            ],
+          ),
+          Section(
+            title = "alerts.pending.title".tr(),
+            feature = "notifications.scheduled() · cancel(id)",
+            color = Chernobyl.cyan,
+            children = [
+              AlertsStateBuilder<AlertsManager>(
+                loading = () => LinearProgressIndicator(),
+                full = (notes) => pending(context, notes),
+                error = (e) => ErrorView(message = e.tr(), onRetry = () => AlertsManager.load()),
+              ),
+            ],
+          ),
+        ],
+      ),
+    )
+
+  later(context: BuildContext, key: string, wait: Duration, repeat: Repeat) Widget
+    OutlinedButton.icon(
+      onPressed = () => AlertsManager.schedule("alerts.note.title".tr(), "alerts.note.later".tr(), wait, repeat),
+      icon = Icon(repeat == Repeat.none ? Icons.schedule : Icons.repeat),
+      label = Text(key.tr()),
+    )
+
+  pending(context: BuildContext, notes: AppNotification[]) Widget
+    Column(
+      crossAxisAlignment = CrossAxisAlignment.stretch,
+      children = [
+        if notes.isEmpty Text("alerts.pending.empty".tr(), style = TextStyle(color = Chernobyl.muted)),
+        ...notes.map((n) => ListTile(
+          contentPadding = EdgeInsets.zero,
+          leading = Icon(Icons.alarm, color = Chernobyl.cyan),
+          title = Text(n.title),
+          subtitle = Text("#${n.id} · ${n.body}"),
+          trailing = IconButton(tooltip = "alerts.pending.cancel".tr(), icon = Icon(Icons.close), onPressed = () => AlertsManager.cancel(n.id)),
+        )),
+        TextButton(onPressed = () => AlertsManager.load(), child = Text("alerts.pending.refresh".tr())),
+        if not notes.isEmpty TextButton(onPressed = () => AlertsManager.cancelAll(), child = Text("alerts.pending.cancelAll".tr())),
+      ],
+    )

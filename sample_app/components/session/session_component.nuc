@@ -1,0 +1,4 @@
+appcomponent SessionComponent
+  signIn() = SignInUseCase.exec
+  signOut() = SignOutUseCase.exec
+  nameAllowed() = NameAllowedUseCase.exec

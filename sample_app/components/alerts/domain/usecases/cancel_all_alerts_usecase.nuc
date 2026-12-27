@@ -1,0 +1,6 @@
+usecase CancelAllAlertsUseCase
+  (notifications: NotificationManager)
+
+  exec() Result<string, AppNotification[]>
+    ~notifications.cancelAll()
+    Ok([])

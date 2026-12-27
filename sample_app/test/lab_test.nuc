@@ -1,0 +1,16 @@
+LabTest
+  @test("the experiment answers its output")
+  safe()
+    expect(~LabComponent.experiment(100), isOkWith(3200))
+
+  @test("over 100 % it is an Err, not an exception")
+  overload()
+    expect(~LabComponent.experiment(101), isErrWith(LabError(message = "lab.lab.overload")))
+
+  @test("the sensors are read in parallel")
+  parallel()
+    match ~LabComponent.scan()
+      Ok(scan) ->
+        expect(scan.readings.length, 3)
+        expect(scan.total < 2500)
+      Err(e) -> fail(e.message)

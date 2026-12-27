@@ -1,0 +1,42 @@
+{
+  "gallery": {
+    "title": "Widgets"
+  },
+  "levels": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High"
+  },
+  "buttons": {
+    "title": "Buttons",
+    "add": "Add one",
+    "launch": "Launch",
+    "disabled": "Disabled",
+    "presses": "Presses: {n}"
+  },
+  "selection": {
+    "title": "Selection",
+    "reading": "Reading: {value}",
+    "shield": "Shield raised",
+    "check": "Checklist complete"
+  },
+  "popups": {
+    "title": "Popups",
+    "toast": "Reading within limits",
+    "snack": "Valve closed",
+    "undo": "Undo",
+    "alertTitle": "Core temperature",
+    "alertBody": "It is above the limit.",
+    "confirmTitle": "Press AZ-5?",
+    "confirmBody": "All control rods go in at once.",
+    "accepted": "Shutdown started",
+    "rejected": "Shutdown cancelled",
+    "dialogTitle": "Reactor stable",
+    "dialogBody": "Any widget fits in a dialog.",
+    "sheet": "A bottom sheet with the same painter."
+  },
+  "motion": {
+    "title": "Motion",
+    "hint": "Tap the core to expand it"
+  }
+}

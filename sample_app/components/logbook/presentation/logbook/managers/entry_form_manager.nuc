@@ -1,0 +1,2 @@
+@form(EntryForm)
+formmanager EntryFormManager

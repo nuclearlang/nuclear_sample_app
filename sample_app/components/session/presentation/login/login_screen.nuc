@@ -1,0 +1,54 @@
+@screen(route = "/login", providers = [LoginManager, SignInFormManager], transition = ScreenTransition.up)
+stateless LoginScreen
+  build(context: BuildContext) Widget
+    Scaffold(
+      appBar = AppBar(
+        leading = IconButton(tooltip = "shared.back".tr(), icon = Icon(Icons.close), onPressed = () => context.goTo(ControlScreen())),
+        title = Text("session.login.title".tr()),
+      ),
+      body = ListView(
+        padding = EdgeInsets.all(16),
+        children = [
+          Center(child = ReactorCore(size = 120)),
+          SizedBox(height = 20),
+          LoginStateBuilder<LoginManager>(
+            initial = () => signInForm(context),
+            loading = () => LinearProgressIndicator(),
+            done = (crew) => welcome(context, crew),
+            error = (e) => Text(e.message.tr()),
+          ),
+        ],
+      ),
+    )
+
+  signInForm(context: BuildContext) Widget
+    Section(
+      title = "session.login.who".tr(),
+      feature = "@form(SignInForm) · @validate(\"name\")",
+      children = [
+        SynapsisForm(
+          manager = SignInFormManager,
+          onSubmit = (form) => LoginManager.signIn(form),
+          child = Column(
+            crossAxisAlignment = CrossAxisAlignment.stretch,
+            children = [
+              FormTextField("name", label = "session.login.name".tr(), hint = "session.login.nameHint".tr()),
+              SizedBox(height = 12),
+              FormTextField("code", label = "session.login.code".tr(), obscureText = true, keyboardType = TextInputType.number, textInputAction = TextInputAction.done),
+              FormCheckbox("clearance", label = Text("session.login.clearance".tr())),
+              SizedBox(height = 12),
+              FormSubmit(child = Text("session.login.submit".tr())),
+            ],
+          ),
+        ),
+        SizedBox(height = 12),
+        Text("session.login.demo".tr(), style = TextStyle(color = Chernobyl.muted, fontSize = 12)),
+      ],
+    )
+
+  welcome(context: BuildContext, crew: Crew) Widget
+    Section(
+      title = "session.login.hi".tr({ "name": crew.name }),
+      feature = "session.start(crew, roles = [\"operator\"])",
+      children = [FilledButton(onPressed = () => context.goTo(ControlScreen()), child = Text("session.login.enter".tr()))],
+    )

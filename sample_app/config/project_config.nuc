@@ -1,0 +1,21 @@
+// Global configuration: the connections and the services of the whole app.
+appConfig ProjectConfig
+  connections: Connection[] = [
+    Http(
+      connectionName = "characters",
+      baseUrl = env("API_URL", "https://rickandmortyapi.com/api/"),
+      connectTimeout = Duration(seconds = 10),
+      receiveTimeout = Duration(seconds = 10),
+      interceptors = [HttpLogInterceptor()],
+    ),
+  ]
+  globals: Global[] = [
+    Events(),
+    SessionManager(timeout = Duration(minutes = 30)),
+    // a chief can do everything an operator can
+    Acl(inherits = { "chief": ["operator"] }),
+    NetworkManager(),
+    NotificationManager(channel = "Reactor"),
+    // each language has its texts in assets/i18n/<locale>/<component>.json
+    Translations(locales = ["en", "es"], fallback = "en"),
+  ]

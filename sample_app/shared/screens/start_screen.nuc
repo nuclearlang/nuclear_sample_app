@@ -1,0 +1,23 @@
+// The splash; the native one gets the same color.
+@screen(route = "/start")
+@splash(color = "#0b0f0b")
+stateless StartScreen
+  build(context: BuildContext) Widget
+    SplashScreen(
+      next = HomeScreen(),
+      minDuration = Duration(seconds = 2),
+      child = Scaffold(
+        body = Center(
+          child = Column(
+            mainAxisSize = MainAxisSize.min,
+            children = [
+              ReactorCore(size = 180),
+              SizedBox(height = 24),
+              Text("NuclearLang", style = TextStyle(fontSize = 30, fontWeight = FontWeight.w800)),
+              SizedBox(height = 6),
+              Text("synapsis · flutter", style = monoStyle(Chernobyl.primary)),
+            ],
+          ),
+        ),
+      ),
+    )

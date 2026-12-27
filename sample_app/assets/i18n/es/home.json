@@ -1,0 +1,62 @@
+{
+  "home": {
+    "tagline": "Un lenguaje. Toda la app.",
+    "explore": "Explora el reactor",
+    "noEvent": "Usa cualquier función: su evento aparece aquí",
+    "lastEvent": "Último evento: {event}"
+  },
+  "features": {
+    "gallery": {
+      "title": "Widgets",
+      "body": "Botones, controles, popups y animación"
+    },
+    "lab": {
+      "title": "Laboratorio async",
+      "body": "Result, trabajo en paralelo y streams"
+    },
+    "alerts": {
+      "title": "Notificaciones locales",
+      "body": "Ahora, más tarde y cada día"
+    },
+    "characters": {
+      "title": "API y caché",
+      "body": "Un repositorio HTTP que funciona sin red"
+    },
+    "logbook": {
+      "title": "Bitácora",
+      "body": "Un formulario y la base de datos local cifrada"
+    },
+    "control": {
+      "title": "Sesión y acceso",
+      "body": "Roles, un guard y el idioma"
+    },
+    "architecture": {
+      "title": "Arquitectura",
+      "body": "De la pantalla al repositorio"
+    }
+  },
+  "architecture": {
+    "title": "Arquitectura",
+    "intro": "Lo que ocurre cuando la bitácora guarda una nota. El compilador rechaza una llamada que se salte una capa.",
+    "screen": {
+      "title": "Pantalla",
+      "body": "Pinta el estado y llama a su manager"
+    },
+    "manager": {
+      "title": "State manager",
+      "body": "Cada método emite un estado"
+    },
+    "component": {
+      "title": "App component",
+      "body": "La única puerta del componente"
+    },
+    "usecase": {
+      "title": "Caso de uso",
+      "body": "Una regla de negocio, un Result"
+    },
+    "repository": {
+      "title": "Repositorio",
+      "body": "HTTP o la base de datos local"
+    }
+  }
+}

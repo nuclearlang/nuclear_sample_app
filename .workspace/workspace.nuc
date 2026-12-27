@@ -1,0 +1,3 @@
+// The workspace: the business project and the apps that form it (nuclear workspace ...).
+workspace(name = "nuclear_sample_app", description = "The sample app of NuclearLang and Synapsis: every feature of the mobile platform, in the Chernobyl theme")
+app(folder = "sample_app", platform = "mobile")

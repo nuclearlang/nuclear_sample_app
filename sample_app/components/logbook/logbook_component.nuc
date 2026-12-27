@@ -1,0 +1,4 @@
+appcomponent LogbookComponent
+  list() = ListEntriesUseCase.exec
+  add() = AddEntryUseCase.exec
+  remove() = RemoveEntryUseCase.exec

@@ -1,0 +1,5 @@
+// The characters whose name matches.
+usecase SearchCharacters(repository: CharacterRepository)
+  exec(name: string) Result<CharacterError, Character[]>
+    found = ~repository.search(name)
+    Ok(found.results)

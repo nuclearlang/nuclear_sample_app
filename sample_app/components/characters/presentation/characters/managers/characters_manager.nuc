@@ -1,0 +1,21 @@
+// The state of the characters screen: it loads the first page when it is created.
+@stateModel(CharactersState)
+statemanager CharactersManager
+  (characters: CharactersComponent)
+    load(1)
+
+  @state(CharactersState.loading)
+  loading()
+
+  @before(loading)
+  @state(CharactersState.full)
+  load(page: int = 1) Result<CharacterError, Character[]>
+    ~characters.listCharacters(page)
+
+  // an empty text is the first page again
+  @before(loading)
+  @state(CharactersState.full)
+  search(name: string) Result<CharacterError, Character[]>
+    if name.trim().isEmpty
+      return ~characters.listCharacters(1)
+    ~characters.searchCharacters(name.trim())

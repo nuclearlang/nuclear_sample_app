@@ -1,0 +1,6 @@
+appcomponent AlertsComponent
+  pending() = PendingAlertsUseCase.exec
+  show() = ShowAlertUseCase.exec
+  schedule() = ScheduleAlertUseCase.exec
+  cancel() = CancelAlertUseCase.exec
+  cancelAll() = CancelAllAlertsUseCase.exec

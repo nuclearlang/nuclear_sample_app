@@ -1,0 +1,23 @@
+// Where the router sends a session that a role or a guard refuses.
+@screen(route = "/denied", transition = ScreenTransition.scale)
+stateless DeniedScreen
+  build(context: BuildContext) Widget
+    Scaffold(
+      body = Center(
+        child = Padding(
+          padding = EdgeInsets.all(32),
+          child = Column(
+            mainAxisSize = MainAxisSize.min,
+            children = [
+              Icon(Icons.gpp_bad, size = 88, color = Chernobyl.error),
+              SizedBox(height = 16),
+              Text("shared.denied.title".tr(), style = TextStyle(fontSize = 24, fontWeight = FontWeight.w800)),
+              SizedBox(height = 8),
+              Text("shared.denied.body".tr(), textAlign = TextAlign.center),
+              SizedBox(height = 24),
+              FilledButton(onPressed = () => context.goTo(ControlScreen()), child = Text("shared.back".tr())),
+            ],
+          ),
+        ),
+      ),
+    )

@@ -1,0 +1,65 @@
+@screen(route = "/control", shell = { widget: MainShell, tab: 4 })
+stateless ControlScreen
+  build(context: BuildContext) Widget
+    language = Translations.locale.languageCode
+    Scaffold(
+      appBar = AppBar(title = Text("session.control.title".tr())),
+      body = ListView(
+        padding = EdgeInsets.all(16),
+        children = [
+          Section(
+            title = "session.control.session".tr(),
+            feature = "GlobalEvents<Crew> · SessionManager",
+            children = [
+              GlobalEvents<Crew>(sessionStarted = (crew) => signedIn(context, crew), sessionEnded = (e) => signedOut(context)),
+            ],
+          ),
+          Section(
+            title = "session.control.access".tr(),
+            feature = "acl = { roles, guards: [ClearanceGuard] }",
+            color = Chernobyl.error,
+            children = [
+              Text("session.control.accessBody".tr(), style = TextStyle(color = Chernobyl.muted)),
+              SizedBox(height = 12),
+              OutlinedButton.icon(onPressed = () => context.pushTo(ControlRoomScreen()), icon = Icon(Icons.lock_open), label = Text("session.control.open".tr())),
+            ],
+          ),
+          Section(
+            title = "session.control.language".tr(),
+            feature = "~Translations.use(\"es\")",
+            color = Chernobyl.cyan,
+            children = [
+              SegmentedButton<string>(
+                segments = [ButtonSegment(value = "en", label = Text("English")), ButtonSegment(value = "es", label = Text("Español"))],
+                selected = Set.of([language]),
+                onSelectionChanged = (picked) => Translations.use(picked.first),
+              ),
+            ],
+          ),
+        ],
+      ),
+    )
+
+  signedIn(context: BuildContext, crew: Crew) Widget
+    Column(
+      crossAxisAlignment = CrossAxisAlignment.stretch,
+      children = [
+        ListTile(
+          contentPadding = EdgeInsets.zero,
+          leading = CircleAvatar(backgroundColor = Chernobyl.selection, foregroundColor = Chernobyl.primary, child = Text(crew.name.substring(0, 1).upper())),
+          title = Text(crew.name),
+          subtitle = Text(crew.clearance ? "session.control.withClearance".tr() : "session.control.noClearance".tr()),
+        ),
+        OutlinedButton.icon(onPressed = () => askSignOut(context), icon = Icon(Icons.logout), label = Text("session.control.signOut".tr())),
+      ],
+    )
+
+  signedOut(context: BuildContext) Widget
+    FilledButton.icon(onPressed = () => context.pushTo(LoginScreen()), icon = Icon(Icons.login), label = Text("session.login.title".tr()))
+
+  askSignOut(context: BuildContext) void
+    SynapsisDialog.warning(
+      header = Text("session.control.signOut".tr()),
+      onAccept = () => inject<SessionComponent>().signOut(),
+      child = Text("session.control.signOutBody".tr()),
+    ).show(context)
